@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traditional Day 2025 - Image Gallery</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: #121314;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 15px;
+      background: linear-gradient(135deg, #1a1c1e 0%, #0d0e0f 100%);
+      color: #fff;
+    }
+
+    .header-nav {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .back-btn {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      background: none;
+      padding: 0;
+      display: inline-block;
+    }
+
+    .mode-btn {
+      background: #00aff9;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 175, 249, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .mode-btn:hover {
+      background: #0088c6;
+      transform: translateY(-2px);
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    .center-piece {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 660px;
+      
+      aspect-ratio: 660 / 435;
+      background: #111;
+      box-shadow: 0px 15px 40px rgba(0, 0, 0, 0.6);
+      border: 4px solid #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+      transform: scale(1.05);
+      pointer-events: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+      cursor: grab;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 3px;
+    }
+
+    .slide.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .slide img.bg-blur {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: blur(25px) brightness(0.45);
+      transform: scale(1.25);
+      z-index: 1;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    
+    .slide img:not(.bg-blur) {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    
+    .container.fit-mode .slide {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container.fit-mode .slide img:not(.bg-blur) {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    
+    .container.cover-mode .slide {
+      overflow: hidden;
+    }
+
+    .container.cover-mode .slide img:not(.bg-blur) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    #r1:checked~.wrapper .center-piece .container .s1,
+    #r2:checked~.wrapper .center-piece .container .s2,
+    #r3:checked~.wrapper .center-piece .container .s3,
+    #r4:checked~.wrapper .center-piece .container .s4,
+    #r5:checked~.wrapper .center-piece .container .s5,
+    #r6:checked~.wrapper .center-piece .container .s6,
+    #r7:checked~.wrapper .center-piece .container .s7,
+    #r8:checked~.wrapper .center-piece .container .s8,
+    #r9:checked~.wrapper .center-piece .container .s9,
+    #r10:checked~.wrapper .center-piece .container .s10,
+    #r11:checked~.wrapper .center-piece .container .s11,
+    #r12:checked~.wrapper .center-piece .container .s12,
+    #r13:checked~.wrapper .center-piece .container .s13,
+    #r14:checked~.wrapper .center-piece .container .s14,
+    #r15:checked~.wrapper .center-piece .container .s15,
+    #r16:checked~.wrapper .center-piece .container .s16,
+    #r17:checked~.wrapper .center-piece .container .s17,
+    #r18:checked~.wrapper .center-piece .container .s18,
+    #r19:checked~.wrapper .center-piece .container .s19,
+    #r20:checked~.wrapper .center-piece .container .s20,
+    #r21:checked~.wrapper .center-piece .container .s21,
+    #r22:checked~.wrapper .center-piece .container .s22,
+    #r23:checked~.wrapper .center-piece .container .s23,
+    #r24:checked~.wrapper .center-piece .container .s24 {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+      pointer-events: auto;
+    }
+
+    .navigation {
+      list-style: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .navigation::-webkit-scrollbar {
+      display: none;
+    }
+
+    .side-nav {
+      display: grid;
+      grid-template-columns: 100px;
+      gap: 12px;
+    }
+
+    .row-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 100px);
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 3px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: block;
+      background: #fff;
+    }
+
+    .btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+      border-color: #00aff9;
+    }
+
+    .btn:hover img {
+      transform: scale(1.1);
+    }
+
+    #r1:checked~.wrapper .btn.b1,
+    #r2:checked~.wrapper .btn.b2,
+    #r3:checked~.wrapper .btn.b3,
+    #r4:checked~.wrapper .btn.b4,
+    #r5:checked~.wrapper .btn.b5,
+    #r6:checked~.wrapper .btn.b6,
+    #r7:checked~.wrapper .btn.b7,
+    #r8:checked~.wrapper .btn.b8,
+    #r9:checked~.wrapper .btn.b9,
+    #r10:checked~.wrapper .btn.b10,
+    #r11:checked~.wrapper .btn.b11,
+    #r12:checked~.wrapper .btn.b12,
+    #r13:checked~.wrapper .btn.b13,
+    #r14:checked~.wrapper .btn.b14,
+    #r15:checked~.wrapper .btn.b15,
+    #r16:checked~.wrapper .btn.b16,
+    #r17:checked~.wrapper .btn.b17,
+    #r18:checked~.wrapper .btn.b18,
+    #r19:checked~.wrapper .btn.b19,
+    #r20:checked~.wrapper .btn.b20,
+    #r21:checked~.wrapper .btn.b21,
+    #r22:checked~.wrapper .btn.b22,
+    #r23:checked~.wrapper .btn.b23,
+    #r24:checked~.wrapper .btn.b24 {
+      border-color: #00aff9;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow-y: auto;
+      }
+
+      .wrapper {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .center-piece {
+        width: 100%;
+        gap: 12px;
+      }
+
+      .side-nav,
+      .row-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      
+      .wrapper>.side-nav:first-of-type li:nth-child(5) {
+        grid-column: 1;
+      }
+
+      .wrapper>.side-nav:first-of-type li:nth-child(6) {
+        grid-column: 4;
+      }
+
+      
+      .center-piece>.row-nav:first-of-type li:nth-child(1) {
+        grid-column: 1;
+      }
+
+      .center-piece>.row-nav:first-of-type li:nth-child(2) {
+        grid-column: 4;
+      }
+
+      
+      .center-piece>.row-nav:last-of-type li:nth-child(5) {
+        grid-column: 1;
+      }
+
+      .center-piece>.row-nav:last-of-type li:nth-child(6) {
+        grid-column: 4;
+      }
+
+      
+      .wrapper>.side-nav:last-of-type li:nth-child(1) {
+        grid-column: 1;
+      }
+
+      .wrapper>.side-nav:last-of-type li:nth-child(2) {
+        grid-column: 4;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrapper {
+        padding: 15px;
+      }
+
+      .container {
+        border-width: 2px;
+      }
+
+      .btn {
+        border-width: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header-nav">
+    <a href="index.html" class="back-btn">Home</a>
+    <button id="modeBtn" class="mode-btn" onclick="toggleViewMode()">📜 Mode: Scroll View (Drag/Scroll)</button>
+  </header>
+
+  <input type="radio" name="slider" id="r1" checked>
+  <input type="radio" name="slider" id="r2">
+  <input type="radio" name="slider" id="r3">
+  <input type="radio" name="slider" id="r4">
+  <input type="radio" name="slider" id="r5">
+  <input type="radio" name="slider" id="r6">
+  <input type="radio" name="slider" id="r7">
+  <input type="radio" name="slider" id="r8">
+  <input type="radio" name="slider" id="r9">
+  <input type="radio" name="slider" id="r10">
+  <input type="radio" name="slider" id="r11">
+  <input type="radio" name="slider" id="r12">
+  <input type="radio" name="slider" id="r13">
+  <input type="radio" name="slider" id="r14">
+  <input type="radio" name="slider" id="r15">
+  <input type="radio" name="slider" id="r16">
+  <input type="radio" name="slider" id="r17">
+  <input type="radio" name="slider" id="r18">
+  <input type="radio" name="slider" id="r19">
+  <input type="radio" name="slider" id="r20">
+  <input type="radio" name="slider" id="r21">
+  <input type="radio" name="slider" id="r22">
+  <input type="radio" name="slider" id="r23">
+  <input type="radio" name="slider" id="r24">
+
+  <div class="wrapper">
+    
+    <ul class="navigation side-nav">
+      <li><label for="r1" class="btn b1"><img src="img/Traditional Day1 2025.jpg" alt="Traditional Day 1"></label></li>
+      <li><label for="r2" class="btn b2"><img src="img/Traditional Day2 2025.jpg" alt="Traditional Day 2"></label></li>
+      <li><label for="r3" class="btn b3"><img src="img/Traditional Day3 2025.jpg" alt="Traditional Day 3"></label></li>
+      <li><label for="r4" class="btn b4"><img src="img/Traditional Day4 2025.jpg" alt="Traditional Day 4"></label></li>
+      <li><label for="r5" class="btn b5"><img src="img/Traditional Day5 2025.jpg" alt="Traditional Day 5"></label></li>
+      <li><label for="r6" class="btn b6"><img src="img/Traditional Day6 2025.jpg" alt="Traditional Day 6"></label></li>
+    </ul>
+
+    
+    <div class="center-piece">
+      
+      <ul class="navigation row-nav">
+        <li><label for="r7" class="btn b7"><img src="img/Traditional Day7 2025.jpg" alt="Traditional Day 7"></label></li>
+        <li><label for="r8" class="btn b8"><img src="img/Traditional Day8 2025.jpg" alt="Traditional Day 8"></label></li>
+        <li><label for="r9" class="btn b9"><img src="img/Traditional Day9 2025.jpg" alt="Traditional Day 9"></label></li>
+        <li><label for="r10" class="btn b10"><img src="img/Traditional Day10 2025.jpg" alt="Traditional Day 10"></label></li>
+        <li><label for="r11" class="btn b11"><img src="img/Traditional Day11 2025.jpg" alt="Traditional Day 11"></label></li>
+        <li><label for="r12" class="btn b12"><img src="img/Traditional Day12 2025.jpg" alt="Traditional Day 12"></label></li>
+      </ul>
+
+      <div class="container">
+        <div class="slide s1"><img src="img/Traditional Day1 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day1 2025.jpg" alt="Traditional Day 1"></div>
+        <div class="slide s2"><img src="img/Traditional Day2 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day2 2025.jpg" alt="Traditional Day 2"></div>
+        <div class="slide s3"><img src="img/Traditional Day3 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day3 2025.jpg" alt="Traditional Day 3"></div>
+        <div class="slide s4"><img src="img/Traditional Day4 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day4 2025.jpg" alt="Traditional Day 4"></div>
+        <div class="slide s5"><img src="img/Traditional Day5 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day5 2025.jpg" alt="Traditional Day 5"></div>
+        <div class="slide s6"><img src="img/Traditional Day6 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day6 2025.jpg" alt="Traditional Day 6"></div>
+        <div class="slide s7"><img src="img/Traditional Day7 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day7 2025.jpg" alt="Traditional Day 7"></div>
+        <div class="slide s8"><img src="img/Traditional Day8 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day8 2025.jpg" alt="Traditional Day 8"></div>
+        <div class="slide s9"><img src="img/Traditional Day9 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day9 2025.jpg" alt="Traditional Day 9"></div>
+        <div class="slide s10"><img src="img/Traditional Day10 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day10 2025.jpg" alt="Traditional Day 10"></div>
+        <div class="slide s11"><img src="img/Traditional Day11 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day11 2025.jpg" alt="Traditional Day 11"></div>
+        <div class="slide s12"><img src="img/Traditional Day12 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day12 2025.jpg" alt="Traditional Day 12"></div>
+        <div class="slide s13"><img src="img/Traditional Day13 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day13 2025.jpg" alt="Traditional Day 13"></div>
+        <div class="slide s14"><img src="img/Traditional Day14 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day14 2025.jpg" alt="Traditional Day 14"></div>
+        <div class="slide s15"><img src="img/Traditional Day15 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day15 2025.jpg" alt="Traditional Day 15"></div>
+        <div class="slide s16"><img src="img/Traditional Day16 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day16 2025.jpg" alt="Traditional Day 16"></div>
+        <div class="slide s17"><img src="img/Traditional Day17 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day17 2025.jpg" alt="Traditional Day 17"></div>
+        <div class="slide s18"><img src="img/Traditional Day18 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day18 2025.jpg" alt="Traditional Day 18"></div>
+        <div class="slide s19"><img src="img/Traditional Day19 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day19 2025.jpg" alt="Traditional Day 19"></div>
+        <div class="slide s20"><img src="img/Traditional Day20 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day20 2025.jpg" alt="Traditional Day 20"></div>
+        <div class="slide s21"><img src="img/Traditional Day21 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day21 2025.jpg" alt="Traditional Day 21"></div>
+        <div class="slide s22"><img src="img/Traditional Day22 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day22 2025.jpg" alt="Traditional Day 22"></div>
+        <div class="slide s23"><img src="img/Traditional Day23 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day23 2025.jpg" alt="Traditional Day 23"></div>
+        <div class="slide s24"><img src="img/Traditional Day24 2025.jpg" alt="" class="bg-blur"><img src="img/Traditional Day24 2025.jpg" alt="Traditional Day 24"></div>
+      </div>
+
+      
+      <ul class="navigation row-nav">
+        <li><label for="r13" class="btn b13"><img src="img/Traditional Day13 2025.jpg" alt="Traditional Day 13"></label></li>
+        <li><label for="r14" class="btn b14"><img src="img/Traditional Day14 2025.jpg" alt="Traditional Day 14"></label></li>
+        <li><label for="r15" class="btn b15"><img src="img/Traditional Day15 2025.jpg" alt="Traditional Day 15"></label></li>
+        <li><label for="r16" class="btn b16"><img src="img/Traditional Day16 2025.jpg" alt="Traditional Day 16"></label></li>
+        <li><label for="r17" class="btn b17"><img src="img/Traditional Day17 2025.jpg" alt="Traditional Day 17"></label></li>
+        <li><label for="r18" class="btn b18"><img src="img/Traditional Day18 2025.jpg" alt="Traditional Day 18"></label></li>
+      </ul>
+    </div>
+
+    
+    <ul class="navigation side-nav">
+      <li><label for="r19" class="btn b19"><img src="img/Traditional Day19 2025.jpg" alt="Traditional Day 19"></label></li>
+      <li><label for="r20" class="btn b20"><img src="img/Traditional Day20 2025.jpg" alt="Traditional Day 20"></label></li>
+      <li><label for="r21" class="btn b21"><img src="img/Traditional Day21 2025.jpg" alt="Traditional Day 21"></label></li>
+      <li><label for="r22" class="btn b22"><img src="img/Traditional Day22 2025.jpg" alt="Traditional Day 22"></label></li>
+      <li><label for="r23" class="btn b23"><img src="img/Traditional Day23 2025.jpg" alt="Traditional Day 23"></label></li>
+      <li><label for="r24" class="btn b24"><img src="img/Traditional Day24 2025.jpg" alt="Traditional Day 24"></label></li>
+    </ul>
+  </div>
+
+  <script>
+    let currentModeIndex = 0;
+    const modes = [
+      { id: 'scroll', label: '📜 Mode: Scroll View (Drag/Scroll)', class: '' },
+      { id: 'fit', label: '🔍 Mode: Fit Whole Photo', class: 'fit-mode' },
+      { id: 'cover', label: '🖼️ Mode: Fill Frame (Cover)', class: 'cover-mode' }
+    ];
+
+    function toggleViewMode() {
+      const container = document.querySelector('.container');
+      const btn = document.getElementById('modeBtn');
+
+      container.classList.remove('fit-mode', 'cover-mode');
+      currentModeIndex = (currentModeIndex + 1) % modes.length;
+      const newMode = modes[currentModeIndex];
+
+      if (newMode.class) {
+        container.classList.add(newMode.class);
+      }
+      btn.textContent = newMode.label;
+
+      document.querySelectorAll('.slide').forEach(s => s.scrollTop = 0);
+    }
+
+    function initDragScroll() {
+      const slides = document.querySelectorAll('.slide');
+      slides.forEach(slide => {
+        let isDown = false;
+        let startY, startX, scrollTop, scrollLeft;
+
+        slide.addEventListener('mousedown', (e) => {
+          const container = document.querySelector('.container');
+          if (container.classList.contains('fit-mode') || container.classList.contains('cover-mode')) return;
+
+          isDown = true;
+          slide.classList.add('is-dragging');
+          startY = e.pageY - slide.offsetTop;
+          startX = e.pageX - slide.offsetLeft;
+          scrollTop = slide.scrollTop;
+          scrollLeft = slide.scrollLeft;
+        });
+
+        slide.addEventListener('mouseleave', () => {
+          isDown = false;
+          slide.classList.remove('is-dragging');
+        });
+
+        slide.addEventListener('mouseup', () => {
+          isDown = false;
+          slide.classList.remove('is-dragging');
+        });
+
+        slide.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const y = e.pageY - slide.offsetTop;
+          const x = e.pageX - slide.offsetLeft;
+          const walkY = (y - startY) * 1.5;
+          const walkX = (x - startX) * 1.5;
+          slide.scrollTop = scrollTop - walkY;
+          slide.scrollLeft = scrollLeft - walkX;
+        });
+
+
+        slide.addEventListener('touchstart', (e) => {
+          const container = document.querySelector('.container');
+          if (container.classList.contains('fit-mode') || container.classList.contains('cover-mode')) return;
+
+          if (e.touches.length === 1) {
+            isDown = true;
+            startY = e.touches[0].pageY - slide.offsetTop;
+            startX = e.touches[0].pageX - slide.offsetLeft;
+            scrollTop = slide.scrollTop;
+            scrollLeft = slide.scrollLeft;
+          }
+        }, { passive: true });
+
+        slide.addEventListener('touchend', () => {
+          isDown = false;
+        });
+
+        slide.addEventListener('touchmove', (e) => {
+          if (!isDown || e.touches.length !== 1) return;
+          const y = e.touches[0].pageY - slide.offsetTop;
+          const x = e.touches[0].pageX - slide.offsetLeft;
+          const walkY = (y - startY) * 1.2;
+          const walkX = (x - startX) * 1.2;
+          slide.scrollTop = scrollTop - walkY;
+          slide.scrollLeft = scrollLeft - walkX;
+        }, { passive: true });
+      });
+
+
+      document.querySelectorAll('input[name="slider"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          slides.forEach(slide => {
+            slide.scrollTop = 0;
+            slide.scrollLeft = 0;
+          });
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initDragScroll);
+    initDragScroll();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Necklace Road</title>
+    <style>
+:root {
+    --bg-color: #000;
+    --text-color: #fff;
+    --nav-bg: rgba(0, 0, 0, 0.7);
+    --accent: #ffd700;
+    --hover-bg: pink;
+    --hover-color: #000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 100px;
+    position: fixed;
+    top: 20px;
+    z-index: 1000;
+    max-width: 90vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid transparent;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+nav a.active {
+    background: linear-gradient(90deg, yellow, orange);
+    color: #000;
+    box-shadow: 0 0 25px rgba(255, 255, 100, 0.9);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-height: 100vh;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 100vw;
+    position: relative;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    perspective: 1500px;
+    margin: 50px 0;
+}
+
+.slider {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: carousel-rotate 25s infinite alternate ease-in-out;
+}
+
+.slider:hover {
+    animation-play-state: paused;
+}
+
+.slider img {
+    width: 180px;
+    height: 180px;
+    position: absolute;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 0 20px rgba(255, 0, 0, 0.8),
+        0 0 40px rgba(255, 215, 0, 0.6),
+        inset 0 0 15px rgba(255, 255, 255, 0.3);
+    transform-style: preserve-3d;
+    transition: all 0.5s ease;
+    cursor: pointer;
+    filter: brightness(0.8);
+}
+
+.slider img:hover {
+    transform: scale(1.15) translateZ(50px);
+    filter: brightness(1.2);
+    box-shadow:
+        0 0 30px rgba(255, 0, 0, 1),
+        0 0 60px rgba(255, 215, 0, 0.8),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+    z-index: 100;
+}
+
+@keyframes carousel-rotate {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    25% {
+        transform: rotateY(90deg);
+    }
+
+    50% {
+        transform: rotateY(180deg);
+    }
+
+    75% {
+        transform: rotateY(270deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+.carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: flex;
+        background: none;
+        padding: 12px;
+        border: none;
+        box-shadow: none;
+        transition: all 0.3s ease;
+    }
+
+    .hamburger:hover {
+        background: none;
+        border: none;
+        box-shadow: none;
+    }
+
+    .hamburger span {
+        width: 30px;
+        height: 4px;
+        background-color: white;
+        margin: 4px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+
+    #nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgba(0, 0, 0, 0.9);
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 10px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    #nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    nav a {
+        padding: 15px 25px;
+        font-size: 16px;
+        border-radius: 30px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .carousel {
+        height: 200px;
+    }
+
+    .slider img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+.light-theme nav a {
+    color: black;
+}
+
+.light-theme .hamburger span {
+    background-color: black;
+}
+
+.light-theme #nav-links {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+        <a href="index.html" style="color: white; text-decoration: none; font-family: Arial, sans-serif; background: rgba(0, 0, 0, 0.7); padding: 10px 20px; border-radius: 8px; display: inline-block;">Home</a>
+    </div>
+
+    <div class="container" id="u&m">
+        <div class="carousel">
+            <div class="slider">
+                <img src="img/necklace road1.jpg" alt="Necklace Road photo 1">
+                <img src="img/necklace road2.jpg" alt="Necklace Road photo 2">
+                <img src="img/necklace road3.jpg" alt="Necklace Road photo 3">
+                <img src="img/necklace road4.jpg" alt="Necklace Road photo 4">
+                <img src="img/necklace road5.jpg" alt="Necklace Road photo 5">
+                <img src="img/necklace road6.jpg" alt="Necklace Road photo 6">
+                <img src="img/necklace road7.jpg" alt="Necklace Road photo 7">
+                <img src="img/necklace road8.jpg" alt="Necklace Road photo 8">
+                <img src="img/necklace road9.jpg" alt="Necklace Road photo 9">
+                <img src="img/necklace road10.jpg" alt="Necklace Road photo 10">
+                <img src="img/necklace road11.jpg" alt="Necklace Road photo 11">
+                <img src="img/necklace road12.jpg" alt="Necklace Road photo 12">
+                <img src="img/necklace road13.jpg" alt="Necklace Road photo 13">
+                <img src="img/necklace road14.jpg" alt="Necklace Road photo 14">
+                <img src="img/necklace road15.jpg" alt="Necklace Road photo 15">
+                <img src="img/necklace road16.jpg" alt="Necklace Road photo 16">
+                <img src="img/necklace road17.jpg" alt="Necklace Road photo 17">
+                <img src="img/necklace road18.jpg" alt="Necklace Road photo 18">
+                <img src="img/necklace road19.jpg" alt="Necklace Road photo 19">
+                <img src="img/necklace road20.jpg" alt="Necklace Road photo 20">
+            </div>
+            <div class="carousel-overlay"></div>
+        </div>
+    </div>
+
+    <script>
+
+const slides = document.querySelectorAll(".slider img");
+const totalSlides = slides.length;
+const radius = 600;
+
+slides.forEach((img, i) => {
+    const angle = (i * 360 / totalSlides);
+    const translateZ = radius;
+
+    img.style.transform = `rotateY(${angle}deg) translateZ(${translateZ}px)`;
+
+    img.style.setProperty('--rotate-y', `${angle}deg`);
+    img.style.setProperty('--index', i);
+    img.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease, box-shadow 0.5s ease';
+
+    img.style.animationDelay = `${i * 0.1}s`;
+
+    img.addEventListener('click', () => {
+        img.style.animation = 'pulse 0.6s ease';
+        setTimeout(() => {
+            img.style.animation = '';
+        }, 600);
+    });
+});
+
+const carousel = document.querySelector('.carousel');
+carousel.addEventListener('mousemove', (e) => {
+    const rect = carousel.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = ((y - centerY) / centerY) * 5;
+    const rotateY = ((x - centerX) / centerX) * 10;
+
+    carousel.style.transform = `perspective(1500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+carousel.addEventListener('mouseleave', () => {
+    carousel.style.transform = 'perspective(1500px) rotateX(0deg) rotateY(0deg)';
+});
+
+function updateCarouselLighting() {
+    const time = Date.now() * 0.001;
+    slides.forEach((img, i) => {
+        const pulse = Math.sin(time + i * 0.5) * 0.1 + 0.9;
+        img.style.filter = `brightness(${pulse}) drop-shadow(0 0 ${pulse * 10}px rgba(255, 215, 0, ${pulse * 0.3}))`;
+    });
+    requestAnimationFrame(updateCarouselLighting);
+}
+
+updateCarouselLighting();
+
+    </script>
+
+</body>
+
+</html>

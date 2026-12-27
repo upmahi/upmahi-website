@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U 💘 M</title>
+    <style>
+:root {
+    --bg-color: #000;
+    --text-color: #fff;
+    --nav-bg: rgba(0, 0, 0, 0.7);
+    --accent: #ffd700;
+    --hover-bg: pink;
+    --hover-color: #000;
+}
+
+.light-theme {
+    --bg-color: #fff;
+    --text-color: #000;
+    --nav-bg: rgba(255, 255, 255, 0.7);
+    --accent: #ff4500;
+    --hover-bg: pink;
+    --hover-color: #000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 100px;
+    position: fixed;
+    top: 20px;
+    z-index: 1000;
+    max-width: 90vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid transparent;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+nav a.active {
+    background: linear-gradient(90deg, yellow, orange);
+    color: #000;
+    box-shadow: 0 0 25px rgba(255, 255, 100, 0.9);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-height: 100vh;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 100vw;
+    position: relative;
+}
+
+#c {
+    width: 100%;
+    height: 400px;
+    display: block;
+}
+
+.heart-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    max-width: 100%;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.heart-side-img {
+    height: auto;
+    object-fit: cover;
+    box-shadow: 0 0 8px 2px #ff69b4;
+}
+
+.heart-side-img.left-img {
+    transform: scaleX(-1);
+}
+
+.heart-side-img.left-img,
+.heart-side-img.right-img {
+    height: 300px;
+    width: 200px;
+}
+
+.heart-center {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart-bg,
+#c {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+@media screen and (max-width: 768px) {
+    .hamburger {
+        display: flex;
+        background-color: rgba(255, 255, 255, 0.1);
+        padding: 12px;
+        border-radius: 8px;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+        transition: all 0.3s ease;
+    }
+
+    .hamburger:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 1);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
+    }
+
+    .hamburger span {
+        width: 30px;
+        height: 4px;
+        background-color: white;
+        margin: 4px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+
+    #nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgba(0, 0, 0, 0.9);
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 10px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    #nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    nav a {
+        padding: 15px 25px;
+        font-size: 16px;
+        border-radius: 30px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .heart-center {
+        width: 250px;
+        height: 250px;
+    }
+
+    .heart-side-img {
+        width: 80%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    nav {
+        padding: 8px 15px;
+        margin-bottom: 80px;
+    }
+
+    nav a {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .heart-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .heart-center {
+        width: 200px;
+        height: 200px;
+        order: 2;
+    }
+
+    .heart-side-img {
+        width: 100%;
+        max-width: 180px;
+        height: 200px;
+    }
+
+    .heart-side-img.left-img {
+        order: 1;
+    }
+
+    .heart-side-img.right-img {
+        order: 3;
+    }
+
+    #c {
+        height: 200px;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    body {
+        padding: 10px;
+    }
+
+    nav {
+        top: 10px;
+        padding: 5px 10px;
+        margin-bottom: 60px;
+    }
+
+    .hamburger {
+        padding: 8px;
+    }
+
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        margin: 3px 0;
+    }
+
+    #nav-links {
+        padding: 15px;
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .heart-center {
+        width: 150px;
+        height: 150px;
+    }
+
+    .heart-side-img {
+        max-width: 140px;
+        height: 150px;
+    }
+
+    #c {
+        height: 150px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="u💘m">
+        <div class="heart-row">
+            <img src="img/upma.jpg" alt="Upma" class="heart-side-img left-img">
+            <div class="heart-center">
+                <canvas id="c"></canvas>
+            </div>
+            <img src="img/mahi.jpg" alt="Mahi" class="heart-side-img right-img">
+        </div>
+    </div>
+
+    <div class="hamburger-menu">
+        <div class="hamburger-icon" id="hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+        <a href="index.html" style="color: white; text-decoration: none; font-family: Arial, sans-serif; background: rgba(0, 0, 0, 0.7); padding: 10px 20px; border-radius: 8px; display: inline-block;">Home</a>
+    </div>
+
+    <script>
+(function initHeart() {
+    const canvas = document.getElementById("c");
+    if (!canvas) return;    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const M = Math;
+    const R = M.random;
+    const Cos = M.cos;
+    const Sin = M.sin;
+    const TWO_PI = M.PI * 2;
+
+    const W = () => canvas.width;
+    const Ht = () => canvas.height;
+
+    const nodes = [];
+    for (let t = 0; t < TWO_PI; t += 0.2) {
+        nodes.push([
+            W() / 2 + 180 * M.pow(Sin(t), 3),
+            Ht() / 2 +
+            10 *
+            (-(15 * Cos(t) - 5 * Cos(2 * t) - 2 * Cos(3 * t) - Cos(4 * t))),
+        ]);
+    }
+
+    const TRAIL_LEN = 32;
+    const NUM_TRAILS = 32;
+    const trails = [];
+
+    for (let i = 0; i < NUM_TRAILS; i++) {
+        const startX = R() * W();
+        const startY = R() * Ht();
+
+        const hue = (i / NUM_TRAILS) * 80 + 280;
+        const sat = R() * 40 + 60;
+        const light = R() * 80 + 60;
+        const trail = [];
+        for (let k = 0; k < TRAIL_LEN; k++) {
+            trail[k] = {
+                x: startX,
+                y: startY,
+                vx: 0,
+                vy: 0,
+                r: (1 - k / TRAIL_LEN) + 1,
+                accel: R() + 1,
+                node: ~~(R() * nodes.length),
+                dir: i % 2 ? 1 : -1,
+                fric: R() * 0.2 + 0.7,
+                fill: `hsla(${hue % 360}, ${sat}%, ${light}%, 0.1)`,
+            };
+        }
+        trails.push(trail);
+    }
+
+    function dot(p) {
+        ctx.fillStyle = p.fill;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, TWO_PI);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    function frame() {
+        ctx.fillStyle = "rgba(0,0,0,0.1)";
+        ctx.fillRect(0, 0, W(), Ht());
+
+        for (let i = 0; i < NUM_TRAILS; i++) {
+            const trail = trails[i];
+            const head = trail[0];
+            const target = nodes[head.node];
+
+            const dx = head.x - target[0];
+            const dy = head.y - target[1];
+            const dist = M.hypot(dx, dy) || 1;
+
+            if (dist < 10) {
+                if (R() > 0.95) {
+                    head.node = ~~(R() * nodes.length);
+                } else {
+                    if (R() > 0.99) head.dir *= -1;
+                    head.node = (head.node + head.dir + nodes.length) % nodes.length;
+                }
+            }
+
+            head.vx += (-dx / dist) * head.accel;
+            head.vy += (-dy / dist) * head.accel;
+
+            head.x += head.vx;
+            head.y += head.vy;
+
+            dot(head);
+
+            head.vx *= head.fric;
+            head.vy *= head.fric;
+
+            for (let k = 1; k < TRAIL_LEN; k++) {
+                const prev = trail[k - 1];
+                const curr = trail[k];
+                curr.x -= (curr.x - prev.x) * 0.7;
+                curr.y -= (curr.y - prev.y) * 0.7;
+                dot(curr);
+            }
+        }
+
+        requestAnimationFrame(frame);
+    }
+    frame();
+})();
+    </script>
+
+</body>
+
+</html>

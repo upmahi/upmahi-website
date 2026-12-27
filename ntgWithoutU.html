@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ntg without U</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            min-height: 100vh;
+            padding: 40px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+            text-align: right;
+        }
+
+        .message-line {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #ffffff;
+            text-align: right;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            .message-line {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+        <a href="index.html" style="color: white; text-decoration: none; font-family: Arial, sans-serif; background: rgba(0, 0, 0, 0.7); padding: 10px 20px; border-radius: 8px; display: inline-block;">Home</a>
+    </div>
+
+    <div class="container" id="ntgWithoutU">
+        <div class="message-line">How can I "LA_GH" without "U<span class="type-pma"></span>"</div>
+        <div class="message-line">How can I "TR_ST" without "U<span class="type-pma"></span>"</div>
+        <div class="message-line">How can I "H_G" without "U<span class="type-pma"></span>"</div>
+        <div class="message-line">How can I have "F_N" without "U<span class="type-pma"></span>"</div>
+        <div class="message-line">How can I have "F_TURE" without "U<span class="type-pma"></span>"</div>
+        <div class="message-line">My "SO_L" is incomplete without "U<span class="type-pma"></span>"</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll(".type-pma");
+            const word = "pma";
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeLoop() {
+                if (isDeleting) {
+                    charIndex--;
+                    elements.forEach(el => el.textContent = word.substring(0, charIndex));
+                    if (charIndex === 0) {
+                        isDeleting = false;
+                        setTimeout(typeLoop, 5000);
+                    } else {
+                        setTimeout(typeLoop, 150);
+                    }
+                } else {
+                    charIndex++;
+                    elements.forEach(el => el.textContent = word.substring(0, charIndex));
+                    if (charIndex === word.length) {
+                        isDeleting = true;
+                        setTimeout(typeLoop, 5000);
+                    } else {
+                        setTimeout(typeLoop, 200);
+                    }
+                }
+            }
+
+            setTimeout(typeLoop, 5000);
+        });
+    </script>
+</body>
+
+</html>

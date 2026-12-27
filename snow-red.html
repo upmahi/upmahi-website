@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <title>I LOVE YOU UPMA ❤️</title> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(#000, #020214);
+  overflow: hidden;
+}
+
+canvas {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+  </style> 
+ </head> 
+ <body>
+
+    <nav style="position: fixed; top: 20px; left: 20px; z-index: 1000; background: rgba(0, 0, 0, 0.7); padding: 10px 20px; border-radius: 8px;">
+        <a href="index.html" style="color: white; text-decoration: none; font-family: Arial, sans-serif; display: inline-block;">Home</a>
+    </nav>
+  <canvas></canvas> 
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script> 
+  <script>
+const TEXT = "I LOVE YOU UPMA";
+
+const c = document.querySelector("canvas");
+const ctx = c.getContext("2d");
+const size = 2000;
+c.width = size;
+c.height = size;
+
+const cw = size;
+const ch = size;
+
+const c2 = document.createElement("canvas");
+c2.width = cw;
+c2.height = ch;
+const ctx2 = c2.getContext("2d", { willReadFrequently:true });
+
+let fontSize = 800;
+while (true) {
+  ctx2.font = `900 ${fontSize}px Arial`;
+  const w = ctx2.measureText(TEXT).width;
+  if (w < cw * 0.80) break;
+  fontSize -= 10;
+}
+
+ctx2.fillStyle = "white";
+ctx2.strokeStyle = "yellow";
+ctx2.lineWidth = 25;
+ctx2.textAlign = "center";
+ctx2.textBaseline = "middle";
+ctx2.fillText(TEXT, cw/2, ch/2);
+ctx2.strokeText(TEXT, cw/2, ch/2);
+
+const arr = [];
+for (let i = 0; i < 1300; i++) makeHeart(i, true);
+
+function makeHeart(i, ff){
+  arr.push({ i:i, x:0, x2:0, y:0, s:0 })
+  arr[i].t = gsap.timeline({repeat:-1, repeatRefresh:true})
+    .fromTo(arr[i], {
+      x:()=>-400 + (cw+800) * Math.random(),
+      y:-15,
+      s:()=>'random(2, 8, .1)',
+      x2:-500
+    }, {
+      ease:'none',
+      y:ch,
+      x:'+='+'random(-400, 400, 1)',
+      x2:500
+    })
+    .seek( ff ? Math.random()*99 : 0)
+    .timeScale(arr[i].s / 37)
+}
+
+gsap.ticker.add(render);
+
+function drawHeart(x,y,size){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(size/10,size/10);
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.bezierCurveTo(-10,-10,-25,5,0,25);
+  ctx.bezierCurveTo(25,5,10,-10,0,0);
+  ctx.fillStyle = "#ff2d75";
+  ctx.fill();
+  ctx.restore();
+}
+
+function render() {
+  ctx.clearRect(0, 0, cw, ch);
+
+  arr.forEach((c) => {
+    if (c.t && c.t.isActive()){
+      const d = ctx2.getImageData(c.x+c.x2, c.y, 1, 1);
+      if (d.data[3]>150 && Math.random()>0.5) {
+        c.t.pause();
+        if (arr.length<9000) makeHeart(arr.length-1, false);
+      }
+    }
+
+    drawHeart(c.x+c.x2, c.y,
+      c.s * gsap.utils.interpolate(1, .2, c.y/ch));
+  });
+}</script> 
+
+</body></html>

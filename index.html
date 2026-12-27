@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Universe - Upma & Mahi</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap");
+
+        :root {
+            --light: #ffd700;
+            --dark: #000;
+            --bg-color: #0a0a12;
+            --text-color: #e0e0e0;
+            --nav-bg: #1a1a2e;
+            --accent: #ffd700;
+            --hover-bg: rgba(255, 255, 255, 0.1);
+            --hover-color: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        *::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: "Geist Mono", system-ui, -apple-system, sans-serif;
+            background-color: var(--dark);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        body::-webkit-scrollbar {
+            display: none;
+        }
+
+        .shiny-text {
+            color: #b5b5b5a4;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0) 60%
+            );
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            display: inline-block;
+            animation: shine 5s linear infinite;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position: 100%;
+            }
+            100% {
+                background-position: -100%;
+            }
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-title {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .header-title h1 {
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+            letter-spacing: -0.5px;
+        }
+
+        .header-title p {
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            color: var(--light);
+            margin-top: 4px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .widgets {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100svh;
+            overflow: hidden;
+            cursor: grab;
+        }
+
+        .widgets.dragging {
+            cursor: grabbing;
+        }
+
+        .widget-preview-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .widget-preview-img img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            will-change: opacity;
+            filter: saturate(0.85) brightness(0.7);
+        }
+
+        .widget-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-transform: uppercase;
+            font-size: clamp(0.85rem, 3vw, 1.1rem);
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            background-color: var(--light);
+            color: #000000;
+            border-radius: 0.25rem;
+            z-index: 10;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .widget-title:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            background-color: #ffffff;
+            box-shadow: 0 6px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        #widget-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #widget-indicator {
+            stroke: var(--light);
+            stroke-width: 3;
+            stroke-linecap: round;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header-title">
+        <h1>Welcome to our Universe</h1>
+        <p>Explore the wonders of Upma & Mahi</p>
+    </div>
+
+    <section class="widgets">
+        <div class="widget-preview-img"></div>
+        <a class="widget-title" id="main-link" href="#">Loading...</a>
+    </section>
+
+    <script>
+        const widgets = [
+            { image: "img/u💘m.png", name: "U 💘 M", link: "u💘m.html" },
+            { image: "img/upmaVSmoon.png", name: "UPMA vs MOON", link: "upmaVSmoon.html" },
+            { image: "img/ntgwithoutu.png", name: "Ntg without U", link: "ntgWithoutU.html" },
+            { image: "img/iloveyouupma.png", name: "I Love You Upma", link: "iloveyouupma.html" },
+            { image: "img/snowred.png", name: "Snow Red", link: "snow-red.html" },
+            { image: "img/snowonupma.png", name: "Snow on Upma", link: "snowonupma.html" },
+            { image: "img/upmaturns19.png", name: "Upma Turns 19", link: "upmaturns19.html" },
+            { image: "img/necklace road1.jpg", name: "Necklace Road", link: "necklace road.html" },
+            { image: "img/Annualday1 2025.jpg", name: "Annual day 2025", link: "Annualday 2025.html" },
+            { image: "img/Annualday1 2026.jpg", name: "Annual day 2026", link: "Annualday 2026.html" },
+            { image: "img/Traditional Day1 2025.jpg", name: "Traditional Day 2025", link: "TraditionalDay 2025.html" }
+        ];
+
+        const lerp = (a, b, t) => a + (b - a) * t;
+
+        const createSVG = (type, attrs = {}) => {
+            const svgElement = document.createElementNS("http://www.w3.org/2000/svg", type);
+            Object.entries(attrs).forEach(([k, v]) => svgElement.setAttribute(k, v));
+            return svgElement;
+        };
+
+        let svg, centerX, centerY, outerRadius;
+        let currentIndicatorRotation = 0;
+        let targetIndicatorRotation = 0;
+        let currentSpinnerRotation = 0;
+        let targetSpinnerRotation = 0;
+        let lastTime = performance.now();
+        let lastSegmentIndex = -1;
+        let isDragging = false;
+        let dragMoved = false;
+        let lastMouseAngle = 0;
+
+        const createWidgetSpinner = () => {
+            const container = document.querySelector(".widgets");
+            const viewportSize = Math.min(window.innerWidth, window.innerHeight);
+            outerRadius = viewportSize * 0.38;
+            const innerRadius = viewportSize * 0.24;
+            centerX = window.innerWidth / 2;
+            centerY = window.innerHeight / 2;
+            svg = createSVG("svg", { id: "widget-svg" });
+            const defs = createSVG("defs");
+            svg.appendChild(defs);
+
+            const anglePerSegment = (2 * Math.PI) / widgets.length;
+
+            for (let i = 0; i < widgets.length; i++) {
+                const startAngle = i * anglePerSegment - Math.PI / 2;
+                const endAngle = (i + 1) * anglePerSegment - Math.PI / 2;
+                const midAngle = (startAngle + endAngle) / 2;
+
+                const clipPath = createSVG("clipPath", { id: `clip-${i}` });
+                const path = `M ${centerX + outerRadius * Math.cos(startAngle)} ${centerY + outerRadius * Math.sin(startAngle)} A ${outerRadius} ${outerRadius} 0 0 1 ${centerX + outerRadius * Math.cos(endAngle)} ${centerY + outerRadius * Math.sin(endAngle)} L ${centerX + innerRadius * Math.cos(endAngle)} ${centerY + innerRadius * Math.sin(endAngle)} A ${innerRadius} ${innerRadius} 0 0 0 ${centerX + innerRadius * Math.cos(startAngle)} ${centerY + innerRadius * Math.sin(startAngle)} Z`;
+                clipPath.appendChild(createSVG("path", { d: path }));
+                defs.appendChild(clipPath);
+
+                const g = createSVG("g", { "clip-path": `url(#clip-${i})`, "data-segment": i, style: "cursor: pointer;" });
+                const segmentRadius = (innerRadius + outerRadius) / 2;
+                const segmentX = centerX + Math.cos(midAngle) * segmentRadius;
+                const segmentY = centerY + Math.sin(midAngle) * segmentRadius;
+
+                const arcLength = outerRadius * anglePerSegment;
+                const imgWidth = arcLength * 1.35;
+                const imgHeight = (outerRadius - innerRadius) * 1.35;
+                const rotation = (midAngle * 180) / Math.PI + 90;
+
+                const image = createSVG("image", {
+                    href: widgets[i].image,
+                    width: imgWidth,
+                    height: imgHeight,
+                    x: segmentX - imgWidth / 2,
+                    y: segmentY - imgHeight / 2,
+                    preserveAspectRatio: "xMidYMid slice",
+                    transform: `rotate(${rotation} ${segmentX} ${segmentY})`
+                });
+
+                g.appendChild(image);
+
+                g.addEventListener("click", () => {
+                    if (!dragMoved) {
+                        window.location.href = widgets[i].link;
+                    }
+                });
+
+                svg.appendChild(g);
+            }
+            container.appendChild(svg);
+        };
+
+        createWidgetSpinner();
+
+        const updateContent = () => {
+            const angleStep = 360 / widgets.length;
+            const relativeRotation = (((currentIndicatorRotation - currentSpinnerRotation) % 360) + 360) % 360;
+            const segmentIndex = Math.floor(relativeRotation / angleStep) % widgets.length;
+
+            if (segmentIndex !== lastSegmentIndex) {
+                lastSegmentIndex = segmentIndex;
+                const titleLink = document.querySelector(".widget-title");
+                titleLink.textContent = widgets[segmentIndex].name;
+                titleLink.href = widgets[segmentIndex].link;
+
+                const previewContainer = document.querySelector(".widget-preview-img");
+                const img = document.createElement("img");
+                img.src = widgets[segmentIndex].image;
+                img.alt = widgets[segmentIndex].name;
+                img.style.opacity = 0;
+                img.style.transition = 'opacity 0.2s ease-out';
+                previewContainer.appendChild(img);
+                img.offsetHeight;
+                img.style.opacity = 1;
+
+                const allImages = previewContainer.querySelectorAll("img");
+                if (allImages.length > 3) {
+                    for (let i = 0; i < allImages.length - 3; i++) {
+                        previewContainer.removeChild(allImages[i]);
+                    }
+                }
+            }
+        };
+
+        const animate = () => {
+            const currentTime = performance.now();
+            let deltaTime = (currentTime - lastTime) / 1000;
+            lastTime = currentTime;
+            deltaTime = Math.min(deltaTime, 0.1);
+
+            if (!isDragging) {
+                targetIndicatorRotation += 18 * deltaTime;
+                targetSpinnerRotation -= 18 * 0.25 * deltaTime;
+            }
+
+            currentIndicatorRotation = lerp(currentIndicatorRotation, targetIndicatorRotation, 0.1);
+            currentSpinnerRotation = lerp(currentSpinnerRotation, targetSpinnerRotation, 0.1);
+
+            document.getElementById("widget-indicator").setAttribute("transform", `rotate(${currentIndicatorRotation % 360} ${centerX} ${centerY})`);
+            svg.querySelectorAll("[data-segment]").forEach((seg) => {
+                seg.setAttribute("transform", `rotate(${currentSpinnerRotation % 360} ${centerX} ${centerY})`);
+            });
+
+            updateContent();
+            requestAnimationFrame(animate);
+        };
+
+        const innerRadius = outerRadius * 0.625;
+        const widgetIndicator = createSVG("line", { id: "widget-indicator", x1: centerX, y1: centerY - innerRadius * 0.85, x2: centerX, y2: centerY - outerRadius * 1.05 });
+        svg.appendChild(widgetIndicator);
+
+        animate();
+
+        window.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const delta = e.deltaY * 0.05;
+            targetIndicatorRotation += delta;
+            targetSpinnerRotation -= delta;
+        }, { passive: false });
+
+        window.addEventListener("resize", () => {
+            if (svg) svg.remove();
+            createWidgetSpinner();
+            const innerRadius = outerRadius * 0.625;
+            const widgetIndicator = createSVG("line", { id: "widget-indicator", x1: centerX, y1: centerY - innerRadius * 0.85, x2: centerX, y2: centerY - outerRadius * 1.05 });
+            svg.appendChild(widgetIndicator);
+        });
+
+        const getAngleFromCenter = (x, y) => {
+            const angle = Math.atan2(y - centerY, x - centerX) * (180 / Math.PI);
+            return angle + 90;
+        };
+
+        const handleStart = (x, y) => {
+            isDragging = true;
+            dragMoved = false;
+            lastMouseAngle = getAngleFromCenter(x, y);
+            document.querySelector('.widgets').classList.add('dragging');
+        };
+
+        const handleMove = (x, y) => {
+            if (!isDragging) return;
+            const currentAngle = getAngleFromCenter(x, y);
+            const angleDelta = currentAngle - lastMouseAngle;
+            if (Math.abs(angleDelta) > 0.3) {
+                dragMoved = true;
+            }
+            targetIndicatorRotation += angleDelta;
+            targetSpinnerRotation -= angleDelta;
+            lastMouseAngle = currentAngle;
+        };
+
+        const handleEnd = () => {
+            isDragging = false;
+            document.querySelector('.widgets').classList.remove('dragging');
+        };
+
+        document.addEventListener('mousedown', (e) => {
+            if (e.target.closest('.widget-title')) return;
+            handleStart(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            handleMove(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('mouseup', handleEnd);
+
+        document.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.widget-title')) return;
+            handleStart(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            handleMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+
+        document.addEventListener('touchend', handleEnd);
+    </script>
+</body>
+
+</html>
